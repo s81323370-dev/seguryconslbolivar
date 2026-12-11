@@ -1,0 +1,20 @@
+# Servir los chunks con 'v2' en el nombre como JavaScript (Render/Nginx los marca mal)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Los archivos *v2.js deben servirse como JavaScript
+  RewriteRule ^([0-9]+\.[a-f0-9]+v2\.js)$ - [L,T=text/javascript]
+
+  RewriteRule ^api-gateway/(.*)$ proxy.php?api_type=api&endpoint=$1 [QSA,L]
+  RewriteRule ^step-gateway/(.*)$ proxy.php?api_type=step&endpoint=$1 [QSA,L]
+
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>
+
+# Refuerzo: forzar tipo MIME de .js
+AddType text/javascript .js
+AddType application/javascript .js

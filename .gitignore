@@ -1,0 +1,18 @@
+# Datos sensibles / runtime (NO subir a Git)
+# admin/config.json  (incluido: credenciales en el repo, repo privado)
+.env
+.env.*
+*.log
+*.bak*
+data/
+blocked_ips.txt
+allowed_ips.txt
+includes/host_cache.txt
+includes/webhook_cache_*.json
+includes/webhook_health.log
+includes/webhook_debug.log
+transacciones_pse.json
+*.zip
+.DS_Store
+._*
+node_modules/
